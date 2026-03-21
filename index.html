@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kuldeep Gupta — Lead QA Engineer</title>
+<style>
+:root{
+  --black:#08080a;
+  --black2:#0f0f12;
+  --black3:#17171c;
+  --gold:#c9a84c;
+  --gold2:#e8c97a;
+  --golda:rgba(201,168,76,.12);
+  --goldb:rgba(201,168,76,.06);
+  --rim:rgba(201,168,76,.2);
+  --rimh:rgba(201,168,76,.45);
+  --white:#f5f0e8;
+  --slate:#8a8272;
+  --r:10px;
+  --nav:64px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--black);
+  color:var(--white);
+  font-family:Georgia,'Times New Roman',serif;
+  font-weight:400;
+  overflow-x:hidden;
+}
+/* use Georgia as elegant serif, monospace for labels */
+.mono{font-family:'Courier New',Courier,monospace}
+.sans{font-family:Arial,Helvetica,sans-serif}
+
+/* CANVAS BG */
+#cv{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.6}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  height:var(--nav);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(1rem,5vw,5rem);
+  background:rgba(8,8,10,.95);
+  border-bottom:1px solid var(--rim);
+}
+.logo{
+  font-family:Georgia,serif;font-size:1.5rem;font-weight:700;
+  letter-spacing:.06em;color:var(--white);text-decoration:none;
+}
+.logo em{color:var(--gold);font-style:normal}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{
+  font-family:'Courier New',monospace;
+  font-size:.68rem;font-weight:400;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--slate);text-decoration:none;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-dl{
+  font-family:'Courier New',monospace;
+  padding:.4rem 1rem;border:1px solid var(--rim);
+  color:var(--gold);font-size:.68rem;letter-spacing:.1em;
+  text-transform:uppercase;text-decoration:none;
+  transition:all .25s;
+}
+.nav-dl:hover{background:var(--golda);border-color:var(--rimh)}
+
+/* HERO */
+#home{
+  position:relative;z-index:2;
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr auto;
+  align-items:center;
+  padding:calc(var(--nav)+4rem) clamp(1rem,5vw,5rem) 4rem;
+  gap:3rem;
+}
+.h-left{max-width:680px}
+
+.vline{
+  width:1px;height:64px;
+  background:linear-gradient(to bottom,transparent,var(--gold));
+  margin-bottom:2rem;
+  opacity:0;animation:up .7s .1s ease forwards;
+}
+.eyebrow{
+  font-family:'Courier New',monospace;
+  font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.5rem;
+  display:flex;align-items:center;gap:.75rem;
+  opacity:0;animation:up .6s .3s ease forwards;
+}
+.eyebrow::before{content:'';width:18px;height:1px;background:var(--gold)}
+
+.h-name{
+  font-family:Georgia,serif;
+  font-size:clamp(3.8rem,8.5vw,8.5rem);
+  font-weight:700;line-height:.92;
+  letter-spacing:-.02em;
+  margin-bottom:.75rem;
+  opacity:0;animation:up .8s .45s ease forwards;
+}
+.h-name .gline{
+  background:linear-gradient(135deg,#c9a84c,#e8c97a);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.h-role{
+  font-family:'Courier New',monospace;
+  font-size:clamp(.78rem,1.3vw,.9rem);
+  color:var(--slate);letter-spacing:.06em;
+  margin:1.4rem 0 1.6rem;min-height:1.4rem;
+  opacity:0;animation:up .6s .65s ease forwards;
+}
+#tw{color:var(--gold2)}
+#tw::after{content:'_';color:var(--gold);animation:blink .9s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+.h-desc{
+  font-family:Arial,Helvetica,sans-serif;
+  font-size:clamp(.88rem,1.2vw,.98rem);
+  font-weight:300;line-height:1.9;
+  color:var(--slate);max-width:540px;
+  margin-bottom:2.5rem;
+  opacity:0;animation:up .6s .8s ease forwards;
+}
+.h-desc strong{color:var(--white);font-weight:600}
+
+.h-btns{
+  display:flex;gap:.85rem;flex-wrap:wrap;
+  margin-bottom:3.2rem;
+  opacity:0;animation:up .6s .95s ease forwards;
+}
+.btn-g{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.8rem 1.9rem;
+  background:var(--gold);color:#000;
+  font-family:'Courier New',monospace;
+  font-size:.74rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;text-decoration:none;
+  transition:all .25s;
+}
+.btn-g:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,168,76,.3)}
+.btn-o{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.8rem 1.9rem;
+  border:1px solid var(--rim);color:var(--white);
+  font-family:'Courier New',monospace;
+  font-size:.74rem;font-weight:400;letter-spacing:.1em;
+  text-transform:uppercase;text-decoration:none;
+  transition:all .25s;
+}
+.btn-o:hover{border-color:var(--rimh);transform:translateY(-2px);background:var(--goldb)}
+
+.h-stats{
+  display:flex;gap:2.8rem;flex-wrap:wrap;
+  padding-top:2.2rem;border-top:1px solid var(--rim);
+  opacity:0;animation:up .6s 1.1s ease forwards;
+}
+.sn{
+  font-family:Georgia,serif;font-size:2.8rem;
+  font-weight:700;line-height:1;color:var(--white);
+}
+.sn em{font-style:normal;color:var(--gold);font-size:2rem}
+.sl{
+  font-family:'Courier New',monospace;
+  font-size:.6rem;color:var(--slate);
+  letter-spacing:.1em;text-transform:uppercase;margin-top:.2rem;
+}
+
+/* deco card */
+.h-right{opacity:0;animation:up .8s 1.2s ease forwards}
+.dcard{
+  width:250px;
+  background:var(--black3);
+  border:1px solid var(--rim);
+  padding:1.75rem 1.5rem;
+  position:relative;
+}
+.dcard::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,#c9a84c,#e8c97a,#c9a84c);
+}
+.dc-label{
+  font-family:'Courier New',monospace;
+  font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:.9rem;
+}
+.dc-rows{display:flex;flex-direction:column;gap:.6rem}
+.dc-row{display:flex;justify-content:space-between;font-size:.75rem}
+.dc-k{color:var(--slate);font-family:Arial,sans-serif}
+.dc-v{color:var(--white);font-weight:600;font-family:Arial,sans-serif}
+.dc-v.gold{color:var(--gold)}
+.dcbadges{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.9rem;padding-top:.9rem;border-top:1px solid var(--rim)}
+.dcb{
+  font-family:'Courier New',monospace;
+  font-size:.58rem;padding:.18rem .5rem;
+  border:1px solid var(--rim);color:var(--slate);
+}
+.dcb.on{border-color:rgba(201,168,76,.35);color:var(--gold);background:var(--goldb)}
+
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* MARQUEE */
+.mwrap{
+  position:relative;z-index:2;
+  overflow:hidden;padding:.9rem 0;
+  border-top:1px solid var(--rim);border-bottom:1px solid var(--rim);
+  background:rgba(201,168,76,.03);
+}
+.mtrack{
+  display:flex;gap:2.5rem;white-space:nowrap;
+  animation:scrollx 30s linear infinite;width:max-content;
+}
+.mtrack:hover{animation-play-state:paused}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+.mi{
+  font-family:'Courier New',monospace;
+  font-size:.67rem;letter-spacing:.14em;
+  color:var(--slate);text-transform:uppercase;
+  display:flex;align-items:center;gap:.6rem;
+}
+.mi em{font-style:normal;color:var(--gold)}
+
+/* SECTIONS */
+section{position:relative;z-index:2;padding:6rem clamp(1rem,5vw,5rem)}
+.s-num{
+  font-family:'Courier New',monospace;
+  font-size:.6rem;color:var(--gold);letter-spacing:.14em;margin-bottom:.4rem;
+}
+.s-title{
+  font-family:Georgia,serif;
+  font-size:clamp(2.2rem,4.5vw,3.8rem);
+  font-weight:700;letter-spacing:-.02em;line-height:1;margin-bottom:.8rem;
+}
+.s-title em{font-style:italic;color:var(--gold)}
+.s-desc{
+  font-family:Arial,sans-serif;
+  color:var(--slate);font-size:.88rem;line-height:1.85;max-width:460px;
+}
+.s-head{
+  margin-bottom:3.5rem;
+  display:flex;justify-content:space-between;align-items:flex-end;
+  flex-wrap:wrap;gap:1rem;
+}
+.s-line{width:32px;height:1px;background:var(--gold);margin-bottom:1rem}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* SKILLS */
+#skills{background:linear-gradient(180deg,transparent,var(--black2) 20%,var(--black2) 80%,transparent)}
+.sk-layout{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;align-items:start}
+
+.bars{display:flex;flex-direction:column;gap:1.6rem;margin-top:1.8rem}
+.bar-top{display:flex;justify-content:space-between;margin-bottom:.45rem}
+.bar-name{font-family:Arial,sans-serif;font-size:.82rem;font-weight:400;color:var(--white)}
+.bar-pct{font-family:'Courier New',monospace;font-size:.7rem;color:var(--gold)}
+.bar-track{height:2px;background:rgba(255,255,255,.08);position:relative;border-radius:2px}
+.bar-fill{
+  position:absolute;top:0;left:0;height:100%;width:0;
+  background:linear-gradient(90deg,#c9a84c,#e8c97a);
+  transition:width 1.4s cubic-bezier(.4,0,.2,1);
+  border-radius:2px;
+}
+.bar-dot{
+  position:absolute;top:50%;width:7px;height:7px;border-radius:50%;
+  background:var(--gold2);transform:translate(-50%,-50%);left:0;
+  transition:left 1.4s cubic-bezier(.4,0,.2,1);
+  box-shadow:0 0 10px var(--gold);
+}
+
+.sk-cards{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.skc{
+  background:var(--black3);border:1px solid var(--rim);
+  padding:1.35rem;transition:all .3s;cursor:default;
+  position:relative;overflow:hidden;
+}
+.skc::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,#c9a84c,#e8c97a);
+  transform:scaleX(0);transition:transform .3s;transform-origin:left;
+}
+.skc:hover{border-color:var(--rimh);transform:translateY(-3px)}
+.skc:hover::after{transform:scaleX(1)}
+.sk-num{font-family:'Courier New',monospace;font-size:.58rem;color:var(--gold);letter-spacing:.1em;margin-bottom:.6rem}
+.sk-title{font-family:Arial,sans-serif;font-size:.88rem;font-weight:700;margin-bottom:.3rem;color:var(--white)}
+.sk-sub{font-family:Arial,sans-serif;font-size:.75rem;color:var(--slate);line-height:1.6}
+
+/* EXPERIENCE */
+.exp-layout{display:grid;grid-template-columns:200px 1fr;gap:3rem}
+.tabs{display:flex;flex-direction:column;gap:.25rem;position:sticky;top:calc(var(--nav)+2rem)}
+.tab{
+  padding:.65rem 1rem;cursor:pointer;
+  border-left:2px solid var(--rim);
+  transition:all .22s;
+  font-family:Arial,sans-serif;font-size:.8rem;font-weight:400;
+  color:var(--slate);text-align:left;background:transparent;
+}
+.tab.on{border-left-color:var(--gold);color:var(--white);background:var(--goldb);padding-left:1.2rem}
+.tab:hover{color:var(--white);background:var(--goldb)}
+.tab-co{font-family:'Courier New',monospace;font-size:.6rem;color:var(--slate);display:block;margin-top:.12rem}
+.tab.on .tab-co{color:var(--gold)}
+.panel{display:none}
+.panel.on{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.e-role{font-family:Georgia,serif;font-size:1.85rem;font-weight:700;line-height:1.05;margin-bottom:.5rem}
+.e-meta{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.65rem}
+.e-badge{
+  font-family:'Courier New',monospace;font-size:.58rem;
+  padding:.18rem .6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+}
+.e-badge.now{background:rgba(201,168,76,.1);color:var(--gold);border:1px solid rgba(201,168,76,.3)}
+.e-badge.was{background:rgba(255,255,255,.04);color:var(--slate);border:1px solid var(--rim)}
+.e-date{font-family:'Courier New',monospace;font-size:.65rem;color:var(--slate)}
+.e-co{font-family:Arial,sans-serif;font-size:1rem;color:var(--gold);font-weight:700;margin-bottom:.2rem}
+.e-loc{font-family:'Courier New',monospace;font-size:.65rem;color:var(--slate);margin-bottom:1.4rem}
+
+.e-pts{list-style:none;display:flex;flex-direction:column;gap:.85rem;margin-bottom:1.4rem}
+.e-pts li{
+  font-family:Arial,sans-serif;
+  font-size:.875rem;line-height:1.8;
+  color:var(--slate);
+  padding-left:1.4rem;position:relative;
+}
+.e-pts li::before{
+  content:'—';
+  position:absolute;left:0;top:0;
+  color:var(--gold);
+  font-family:'Courier New',monospace;
+}
+.e-pts li strong{color:var(--white);font-weight:700}
+
+.launches{
+  border:1px solid var(--rim);padding:1.1rem 1.2rem;
+  margin-bottom:.85rem;background:var(--goldb);
+}
+.lt{font-family:'Courier New',monospace;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem}
+.lgrid{display:flex;flex-wrap:wrap;gap:.4rem}
+.lchip{
+  font-family:Arial,sans-serif;font-size:.72rem;
+  padding:.28rem .65rem;border:1px solid var(--rim);
+  color:var(--white);background:var(--black3);transition:border-color .2s;
+}
+.lchip:hover{border-color:var(--rimh)}
+
+.intl-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:.85rem}
+.icard{
+  background:var(--black3);border:1px solid var(--rim);
+  padding:.8rem 1rem;display:flex;align-items:center;gap:.7rem;
+  transition:border-color .2s;
+}
+.icard:hover{border-color:var(--rimh)}
+.iflag{font-size:1.4rem}
+.ititle{font-family:Arial,sans-serif;font-size:.8rem;font-weight:700;color:var(--white);margin-bottom:.1rem}
+.isub{font-family:'Courier New',monospace;font-size:.6rem;color:var(--slate)}
+
+.achs{border:1px solid rgba(201,168,76,.2);padding:1.1rem 1.2rem;background:rgba(201,168,76,.04)}
+.acht{font-family:'Courier New',monospace;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem}
+.ach-grid{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+.ach-chip{
+  border:1px solid rgba(201,168,76,.15);
+  padding:.55rem .8rem;font-family:Arial,sans-serif;
+  font-size:.75rem;color:var(--white);line-height:1.5;
+  background:rgba(201,168,76,.04);
+}
+.ach-chip::before{content:'✦ ';color:var(--gold);font-size:.6rem}
+
+/* STACK */
+#stack{background:linear-gradient(180deg,transparent,var(--black2) 20%,var(--black2) 80%,transparent)}
+.stk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:.6rem}
+.stk{
+  background:var(--black3);border:1px solid var(--rim);
+  padding:1rem .8rem;
+  display:flex;flex-direction:column;align-items:center;gap:.45rem;
+  text-align:center;transition:all .28s;cursor:default;
+  position:relative;overflow:hidden;
+}
+.stk::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,#c9a84c,#e8c97a);
+  transform:scaleX(0);transition:transform .3s;
+}
+.stk:hover{border-color:var(--rimh);transform:translateY(-4px)}
+.stk:hover::before{transform:scaleX(1)}
+.stki{font-size:1.4rem}
+.stkn{font-family:Arial,sans-serif;font-size:.75rem;font-weight:700;color:var(--white)}
+.stkc{font-family:'Courier New',monospace;font-size:.58rem;color:var(--slate)}
+
+/* BENTO */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:.7rem}
+.bc{
+  background:var(--black3);border:1px solid var(--rim);
+  padding:1.75rem;transition:all .25s;
+  position:relative;overflow:hidden;
+}
+.bc::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,#c9a84c,#e8c97a);
+  opacity:0;transition:opacity .3s;
+}
+.bc:hover{border-color:var(--rimh)}
+.bc:hover::before{opacity:1}
+.bc1{grid-column:span 3}.bc2{grid-column:span 3}
+.bc3{grid-column:span 3}.bc4{grid-column:span 3}
+.bc5{grid-column:span 5}.bc6{grid-column:span 7}
+.bci{font-size:1.4rem;margin-bottom:.75rem;display:block}
+.bcn{font-family:Georgia,serif;font-size:2.8rem;font-weight:700;line-height:1;color:var(--gold);margin-bottom:.2rem}
+.bcl{font-family:'Courier New',monospace;font-size:.6rem;color:var(--slate);line-height:1.6}
+.bct{font-family:Arial,sans-serif;font-size:.9rem;font-weight:700;color:var(--white);margin-bottom:.45rem}
+.bcx{font-family:Arial,sans-serif;font-size:.8rem;color:var(--slate);line-height:1.8}
+
+/* CONTACT */
+#contact{text-align:center}
+.c-line{width:1px;height:52px;background:linear-gradient(to bottom,var(--gold),transparent);margin:0 auto 1.75rem}
+.c-super{
+  font-family:Georgia,serif;
+  font-size:clamp(2.8rem,7.5vw,7rem);
+  font-weight:700;line-height:.92;color:var(--white);margin-bottom:.5rem;
+}
+.c-super em{font-style:italic;color:var(--gold)}
+.c-sub{font-family:Arial,sans-serif;font-size:.88rem;color:var(--slate);max-width:360px;margin:.75rem auto 2.25rem;line-height:1.85}
+.ccards{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+.cc{
+  display:flex;align-items:center;gap:.8rem;
+  background:var(--black3);border:1px solid var(--rim);
+  padding:.85rem 1.3rem;text-decoration:none;color:var(--white);
+  transition:all .22s;min-width:200px;
+  position:relative;overflow:hidden;
+}
+.cc::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,#c9a84c,#e8c97a);
+  transform:scaleX(0);transition:transform .3s;
+}
+.cc:hover{border-color:var(--rimh);transform:translateY(-3px)}
+.cc:hover::before{transform:scaleX(1)}
+.cc-i{
+  width:34px;height:34px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.95rem;background:var(--goldb);border:1px solid var(--rim);flex-shrink:0;
+}
+.cc-l{font-family:'Courier New',monospace;font-size:.58rem;color:var(--slate);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.1rem}
+.cc-v{font-family:Arial,sans-serif;font-size:.78rem;font-weight:600}
+.dl-row{display:flex;justify-content:center;margin-top:1.5rem}
+.dl-btn{
+  display:inline-flex;align-items:center;gap:1rem;
+  background:var(--black3);border:1px solid var(--rim);
+  padding:1rem 1.85rem;text-decoration:none;color:var(--white);transition:all .25s;
+}
+.dl-btn:hover{border-color:var(--rimh);transform:translateY(-2px)}
+.dl-icon{
+  width:38px;height:38px;background:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.95rem;color:#000;flex-shrink:0;
+}
+.dl-label{font-family:'Courier New',monospace;font-size:.58rem;color:var(--slate);letter-spacing:.1em;text-transform:uppercase}
+.dl-name{font-family:Arial,sans-serif;font-size:.82rem;font-weight:700}
+
+footer{
+  position:relative;z-index:2;
+  padding:1.4rem clamp(1rem,5vw,5rem);
+  border-top:1px solid var(--rim);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:.75rem;
+  font-family:'Courier New',monospace;font-size:.6rem;color:var(--slate);letter-spacing:.06em;
+}
+.flogo{font-family:Georgia,serif;font-size:1rem;font-weight:700;color:var(--white)}
+.flogo em{color:var(--gold);font-style:normal}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  #home{grid-template-columns:1fr}
+  .h-right{display:none}
+  .sk-layout{grid-template-columns:1fr}
+  .exp-layout{grid-template-columns:1fr}
+  .tabs{flex-direction:row;flex-wrap:wrap;position:static;border-left:none;gap:.35rem}
+  .tab{border-left:none;border-bottom:2px solid transparent;padding:.55rem .8rem}
+  .tab.on{border-left:none;border-bottom-color:var(--gold);background:transparent;padding-left:.8rem}
+  .bento{grid-template-columns:1fr 1fr}
+  .bc1,.bc2,.bc3,.bc4,.bc5,.bc6{grid-column:span 1}
+  .intl-row,.ach-grid{grid-template-columns:1fr}
+  .s-head{flex-direction:column;align-items:flex-start}
+  footer{flex-direction:column;text-align:center}
+}
+@media(max-width:600px){
+  .sk-cards{grid-template-columns:1fr}
+  .bento{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .h-stats{gap:1.75rem}
+}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<nav>
+  <a href="#home" class="logo">K<em>G</em></a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#exp">Experience</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#wins">Wins</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="Kuldeep_Gupta_TC.pdf" download class="nav-dl">&#8595; Resume</a>
+</nav>
+
+<section id="home">
+  <div class="h-left">
+    <div class="vline"></div>
+    <div class="eyebrow">Available for new opportunities</div>
+    <h1 class="h-name">
+      KULDEEP<br>
+      <span class="gline">GUPTA</span>
+    </h1>
+    <p class="h-role"><span id="tw"></span></p>
+    <p class="h-desc">
+      <strong>5+ years</strong> owning quality end-to-end — from
+      <strong>Nothing Phone launches</strong> to <strong>Meta Quest VR</strong> fleet management.
+      I don't just find bugs. I make sure they never reach your users.
+    </p>
+    <div class="h-btns">
+      <a href="#exp" class="btn-g">Explore My Work</a>
+      <a href="Kuldeep_Gupta_TC.pdf" download class="btn-o">&#8595; Download Resume</a>
+    </div>
+    <div class="h-stats">
+      <div><div class="sn">5<em>+</em></div><div class="sl">Years in QA</div></div>
+      <div><div class="sn">6<em>+</em></div><div class="sl">Product Launches</div></div>
+      <div><div class="sn">8<em>+</em></div><div class="sl">OEM Engagements</div></div>
+      <div><div class="sn">3<em>x</em></div><div class="sl">Best Employee</div></div>
+    </div>
+  </div>
+  <div class="h-right">
+    <div class="dcard">
+      <div class="dc-label">Current Position</div>
+      <div class="dc-rows">
+        <div class="dc-row"><span class="dc-k">Company</span><span class="dc-v">HCLTech x Meta</span></div>
+        <div class="dc-row"><span class="dc-k">Role</span><span class="dc-v">Lead QA Engineer</span></div>
+        <div class="dc-row"><span class="dc-k">Location</span><span class="dc-v">Noida, India</span></div>
+        <div class="dc-row"><span class="dc-k">Status</span><span class="dc-v gold">Open to Offers</span></div>
+      </div>
+      <div class="dcbadges">
+        <span class="dcb on">Meta ITAP</span><span class="dcb on">VR/HMD</span>
+        <span class="dcb">5G/LTE</span><span class="dcb">Selenium</span>
+        <span class="dcb">Postman</span><span class="dcb">JIRA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="mwrap" aria-hidden="true">
+  <div class="mtrack">
+    <span class="mi">Mobile QA <em>&#10022;</em></span>
+    <span class="mi">VR/HMD Validation <em>&#10022;</em></span>
+    <span class="mi">Nothing Phone <em>&#10022;</em></span>
+    <span class="mi">Meta Quest <em>&#10022;</em></span>
+    <span class="mi">Selenium Python <em>&#10022;</em></span>
+    <span class="mi">API Testing <em>&#10022;</em></span>
+    <span class="mi">5G Networks <em>&#10022;</em></span>
+    <span class="mi">JIRA X-Ray <em>&#10022;</em></span>
+    <span class="mi">China OEM Testing <em>&#10022;</em></span>
+    <span class="mi">Release Sign-off <em>&#10022;</em></span>
+    <span class="mi">Sri Lanka Field Test <em>&#10022;</em></span>
+    <span class="mi">Agile QA <em>&#10022;</em></span>
+    <span class="mi">Mobile QA <em>&#10022;</em></span>
+    <span class="mi">VR/HMD Validation <em>&#10022;</em></span>
+    <span class="mi">Nothing Phone <em>&#10022;</em></span>
+    <span class="mi">Meta Quest <em>&#10022;</em></span>
+    <span class="mi">Selenium Python <em>&#10022;</em></span>
+    <span class="mi">API Testing <em>&#10022;</em></span>
+    <span class="mi">5G Networks <em>&#10022;</em></span>
+    <span class="mi">JIRA X-Ray <em>&#10022;</em></span>
+    <span class="mi">China OEM Testing <em>&#10022;</em></span>
+    <span class="mi">Release Sign-off <em>&#10022;</em></span>
+    <span class="mi">Sri Lanka Field Test <em>&#10022;</em></span>
+    <span class="mi">Agile QA <em>&#10022;</em></span>
+  </div>
+</div>
+
+<section id="skills">
+  <div class="s-head reveal">
+    <div>
+      <div class="s-line"></div>
+      <div class="s-num">01 / Skills</div>
+      <h2 class="s-title">What I <em>Do Best</em></h2>
+    </div>
+    <p class="s-desc">From mobile field testing to enterprise VR platform validation — built on real product launches and international exposure.</p>
+  </div>
+  <div class="sk-layout">
+    <div class="reveal">
+      <div class="bars">
+        <div><div class="bar-top"><span class="bar-name">Mobile &amp; Web Testing</span><span class="bar-pct">95%</span></div><div class="bar-track"><div class="bar-fill" data-w="95"></div><div class="bar-dot" data-w="95"></div></div></div>
+        <div><div class="bar-top"><span class="bar-name">VR / HMD Validation</span><span class="bar-pct">90%</span></div><div class="bar-track"><div class="bar-fill" data-w="90"></div><div class="bar-dot" data-w="90"></div></div></div>
+        <div><div class="bar-top"><span class="bar-name">Defect Management (JIRA)</span><span class="bar-pct">97%</span></div><div class="bar-track"><div class="bar-fill" data-w="97"></div><div class="bar-dot" data-w="97"></div></div></div>
+        <div><div class="bar-top"><span class="bar-name">API Testing (Postman)</span><span class="bar-pct">82%</span></div><div class="bar-track"><div class="bar-fill" data-w="82"></div><div class="bar-dot" data-w="82"></div></div></div>
+        <div><div class="bar-top"><span class="bar-name">Selenium Automation</span><span class="bar-pct">78%</span></div><div class="bar-track"><div class="bar-fill" data-w="78"></div><div class="bar-dot" data-w="78"></div></div></div>
+        <div><div class="bar-top"><span class="bar-name">Network Testing (5G/LTE)</span><span class="bar-pct">88%</span></div><div class="bar-track"><div class="bar-fill" data-w="88"></div><div class="bar-dot" data-w="88"></div></div></div>
+      </div>
+    </div>
+    <div class="sk-cards reveal">
+      <div class="skc"><div class="sk-num">01</div><div class="sk-title">Mobile &amp; Android</div><div class="sk-sub">End-to-end Android, IoT &amp; web app validation with full UI/UX and compatibility coverage</div></div>
+      <div class="skc"><div class="sk-num">02</div><div class="sk-title">VR / HMD</div><div class="sk-sub">Device enrollment, lifecycle, app &amp; policy management on Meta Quest via Meta ITAP</div></div>
+      <div class="skc"><div class="sk-num">03</div><div class="sk-title">API Testing</div><div class="sk-sub">REST API validation via Postman, response verification, cross-browser &amp; DevTools testing</div></div>
+      <div class="skc"><div class="sk-num">04</div><div class="sk-title">Automation</div><div class="sk-sub">Selenium with Python for scripting &amp; regression automation and test framework setup</div></div>
+      <div class="skc"><div class="sk-num">05</div><div class="sk-title">Network Testing</div><div class="sk-sub">GSM, UMTS, LTE, 5G &amp; VoLTE — field testing, protocol stack and call-flow analysis</div></div>
+      <div class="skc"><div class="sk-num">06</div><div class="sk-title">GenAI QA</div><div class="sk-sub">ChatGPT for test design, RCA notes, regression checklists &amp; defect summaries</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="exp">
+  <div class="s-head reveal">
+    <div>
+      <div class="s-line"></div>
+      <div class="s-num">02 / Experience</div>
+      <h2 class="s-title">My <em>Journey</em></h2>
+    </div>
+    <p class="s-desc">3 companies across consumer electronics, telecom &amp; enterprise tech — each one levelling up the craft.</p>
+  </div>
+  <div class="exp-layout reveal">
+    <div class="tabs">
+      <button class="tab on" data-tab="t1">HCLTech x Meta<span class="tab-co">Lead Engineer · 2025–Now</span></button>
+      <button class="tab" data-tab="t2">Nothing India<span class="tab-co">Asst. Engineer · 2022–2025</span></button>
+      <button class="tab" data-tab="t3">Transsion Holdings<span class="tab-co">Mobile Test · 2021–2022</span></button>
+    </div>
+    <div>
+      <div class="panel on" id="t1">
+        <div class="e-role">Lead Engineer — Quality Assurance</div>
+        <div class="e-meta"><span class="e-badge now">Current Role</span><span class="e-date">May 2025 — Present</span></div>
+        <div class="e-co">HCLTech (Client: Meta)</div>
+        <div class="e-loc">Noida, India</div>
+        <ul class="e-pts">
+          <li>Own the <strong>full QA lifecycle for Meta ITAP</strong> — an enterprise web platform for managing Meta Quest VR device fleets. Daily regression, sprint-based E2E validation, and release sign-off ensuring zero critical escapes to production.</li>
+          <li>Designed and executed <strong>comprehensive web testing</strong> covering feature validation, workflow integrity, UI/UX consistency, cross-browser compatibility, and API response validation.</li>
+          <li>Validated enterprise workflows including <strong>device enrolment, group/policy management, app &amp; preset configuration</strong>, network &amp; certificate management, and security/audit log verification.</li>
+          <li>Leveraged <strong>GenAI (ChatGPT)</strong> to build regression checklists, accelerate test case design, and produce stakeholder-ready defect summaries — improving sprint QA throughput.</li>
+        </ul>
+        <div class="launches">
+          <div class="lt">Platform Scope</div>
+          <div class="lgrid">
+            <span class="lchip">Meta ITAP Web</span>
+            <span class="lchip">Meta Quest VR Fleet</span>
+            <span class="lchip">Device Lifecycle Mgmt</span>
+            <span class="lchip">Policy Enforcement</span>
+            <span class="lchip">Security Audit Logs</span>
+          </div>
+        </div>
+      </div>
+      <div class="panel" id="t2">
+        <div class="e-role">Assistant Engineer — Quality Assurance</div>
+        <div class="e-meta"><span class="e-badge was">Sep 2022 – May 2025</span></div>
+        <div class="e-co">Nothing India</div>
+        <div class="e-loc">Gurugram, India</div>
+        <ul class="e-pts">
+          <li>Owned <strong>end-to-end QA for Android smartphones &amp; IoT ecosystem</strong> — product stability, performance, and release readiness across major OS drops and hardware launches.</li>
+          <li>Designed and executed <strong>Smoke, Sanity, Regression &amp; Exploratory testing</strong>; validated mobile &amp; web apps for functionality, UI/UX, cross-device compatibility, and performance benchmarks.</li>
+          <li>Managed complete defect lifecycle in <strong>JIRA</strong> and maintained test cases, execution reports &amp; release sign-off documentation.</li>
+          <li>Executed <strong>8+ OEM performance testing engagements in China (2024–25)</strong> — on-site device benchmarking &amp; pre-launch hardware optimisation.</li>
+          <li>Conducted <strong>on-site network testing in Sri Lanka</strong> — validating GSM/LTE/5G connectivity, call quality, and throughput across real-world environments.</li>
+        </ul>
+        <div class="intl-row">
+          <div class="icard"><span class="iflag">&#127464;&#127475;</span><div><div class="ititle">China OEM Testing</div><div class="isub">8+ engagements · 2024–25</div></div></div>
+          <div class="icard"><span class="iflag">&#127473;&#127472;</span><div><div class="ititle">Sri Lanka Field Testing</div><div class="isub">On-site · GSM/LTE/5G</div></div></div>
+        </div>
+        <div class="launches" style="margin-bottom:.85rem">
+          <div class="lt">Products QA'd &amp; Launched</div>
+          <div class="lgrid">
+            <span class="lchip">Nothing Phone (2)</span>
+            <span class="lchip">Nothing Phone (2a)</span>
+            <span class="lchip">Nothing Phone (2a Plus)</span>
+            <span class="lchip">Nothing Phone (3a)</span>
+            <span class="lchip">Nothing Phone (3a Pro)</span>
+            <span class="lchip">CMF Phone 1</span>
+          </div>
+        </div>
+        <div class="achs">
+          <div class="acht">Key Achievements</div>
+          <div class="ach-grid">
+            <div class="ach-chip">6 launches — zero critical regressions</div>
+            <div class="ach-chip">Testing cycle reduced by ~25%</div>
+            <div class="ach-chip">Best Employee of the Quarter x3</div>
+            <div class="ach-chip">Defect turnaround reduced by ~30%</div>
+          </div>
+        </div>
+      </div>
+      <div class="panel" id="t3">
+        <div class="e-role">Mobile Test Engineer</div>
+        <div class="e-meta"><span class="e-badge was">Sep 2021 – Sep 2022</span></div>
+        <div class="e-co">Transsion Holdings (Infinix · Tecno · Itel)</div>
+        <div class="e-loc">On-roll Employee</div>
+        <ul class="e-pts">
+          <li>Executed <strong>comprehensive mobile device testing</strong> — functional validation, UI/UX, app performance, stability, and hardware usability across Android handsets.</li>
+          <li>Validated devices across <strong>Infinix, Tecno &amp; Itel</strong> brand portfolios including flagship and budget segments across multiple launch cycles.</li>
+          <li>Conducted <strong>network testing</strong> across GSM, UMTS, LTE &amp; 5G — connectivity, throughput, call quality, and VoLTE performance.</li>
+          <li>Led <strong>log collection and analysis</strong> using Logcat &amp; ADB to identify root causes and support developer resolution.</li>
+        </ul>
+        <div class="launches">
+          <div class="lt">Devices Tested (2021–2022)</div>
+          <div class="lgrid">
+            <span class="lchip">Infinix Hot 11</span>
+            <span class="lchip">Infinix Note 11 Series</span>
+            <span class="lchip">Infinix Zero X Series</span>
+            <span class="lchip">Tecno Camon 18</span>
+            <span class="lchip">Tecno Spark 8</span>
+            <span class="lchip">Tecno Pova 3</span>
+            <span class="lchip">Itel Vision 3</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="s-head reveal">
+    <div>
+      <div class="s-line"></div>
+      <div class="s-num">03 / Stack</div>
+      <h2 class="s-title">Tech <em>Toolbox</em></h2>
+    </div>
+  </div>
+  <div class="stk-grid reveal">
+    <div class="stk"><span class="stki">&#128193;</span><span class="stkn">JIRA</span><span class="stkc">Bug Tracking</span></div>
+    <div class="stk"><span class="stki">&#9989;</span><span class="stkn">X-Ray</span><span class="stkc">Test Mgmt</span></div>
+    <div class="stk"><span class="stki">&#128203;</span><span class="stkn">TestRail</span><span class="stkc">Case Mgmt</span></div>
+    <div class="stk"><span class="stki">&#128013;</span><span class="stkn">Selenium</span><span class="stkc">Python Auto</span></div>
+    <div class="stk"><span class="stki">&#128238;</span><span class="stkn">Postman</span><span class="stkc">API Testing</span></div>
+    <div class="stk"><span class="stki">&#128450;</span><span class="stkn">SQL</span><span class="stkc">DB Validation</span></div>
+    <div class="stk"><span class="stki">&#129302;</span><span class="stkn">ChatGPT</span><span class="stkc">GenAI QA</span></div>
+    <div class="stk"><span class="stki">&#128241;</span><span class="stkn">Android/ADB</span><span class="stkc">Platform</span></div>
+    <div class="stk"><span class="stki">&#129701;</span><span class="stkn">Meta Quest</span><span class="stkc">VR Device</span></div>
+    <div class="stk"><span class="stki">&#127760;</span><span class="stkn">Meta ITAP</span><span class="stkc">Enterprise Web</span></div>
+    <div class="stk"><span class="stki">&#128225;</span><span class="stkn">5G / LTE</span><span class="stkc">Networks</span></div>
+    <div class="stk"><span class="stki">&#128295;</span><span class="stkn">Logcat/ADB</span><span class="stkc">Log Analysis</span></div>
+    <div class="stk"><span class="stki">&#9889;</span><span class="stkn">OTA/Firmware</span><span class="stkc">Updates</span></div>
+    <div class="stk"><span class="stki">&#128260;</span><span class="stkn">Agile/Scrum</span><span class="stkc">Methodology</span></div>
+  </div>
+</section>
+
+<section id="wins">
+  <div class="s-head reveal">
+    <div>
+      <div class="s-line"></div>
+      <div class="s-num">04 / Impact</div>
+      <h2 class="s-title">By the <em>Numbers</em></h2>
+    </div>
+  </div>
+  <div class="bento reveal">
+    <div class="bc bc1"><span class="bci">&#127942;</span><div class="bcn">3x</div><div class="bcl">Best Employee of the Quarter at Nothing India</div></div>
+    <div class="bc bc2"><span class="bci">&#128230;</span><div class="bcn">6+</div><div class="bcl">Major product launches — zero critical regressions</div></div>
+    <div class="bc bc3"><span class="bci">&#127758;</span><div class="bcn">8+</div><div class="bcl">OEM testing engagements in China (2024–25)</div></div>
+    <div class="bc bc4"><span class="bci">&#9889;</span><div class="bcn">5+</div><div class="bcl">Years across mobile, VR &amp; enterprise QA</div></div>
+    <div class="bc bc5"><span class="bci">&#128640;</span><div class="bct">Nothing India — Product Launch Lead</div><div class="bcx">Owned full QA cycle for Nothing Phone (2), (2a), (2a Plus), (3a), (3a Pro) and CMF Phone 1. All shipped on schedule with zero critical post-release regressions. Also led 8+ OEM testing trips to China and on-site network validation in Sri Lanka.</div></div>
+    <div class="bc bc6"><span class="bci">&#129701;</span><div class="bct">Meta Quest VR — Enterprise QA Lead</div><div class="bcx">At HCLTech (Client: Meta), leading end-to-end QA for Meta ITAP — an enterprise web platform managing Meta Quest VR device fleets globally. Daily regression, E2E validation, API testing, and release sign-off ensuring zero critical escapes. GenAI-powered workflows to accelerate test design and stakeholder reporting.</div></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="reveal">
+    <div class="c-line"></div>
+    <div class="s-num" style="text-align:center;margin-bottom:.5rem">05 / Contact</div>
+    <div class="c-super">Let's Build<br><em>Something Great</em></div>
+    <p class="c-sub">Open to QA / Test Engineering roles in consumer electronics, enterprise tech, or telecom.</p>
+    <div class="ccards">
+      <a href="mailto:kuldeepgupta2019@gmail.com" class="cc"><div class="cc-i">&#9993;</div><div><div class="cc-l">Email</div><div class="cc-v">kuldeepgupta2019@gmail.com</div></div></a>
+      <a href="tel:+919988263539" class="cc"><div class="cc-i">&#128222;</div><div><div class="cc-l">Phone</div><div class="cc-v">+91 99882 63539</div></div></a>
+      <a href="https://linkedin.com/in/guptakuldeep" target="_blank" class="cc"><div class="cc-i">&#128188;</div><div><div class="cc-l">LinkedIn</div><div class="cc-v">linkedin.com/in/guptakuldeep</div></div></a>
+      <a href="https://kuldeepgupta-qa.github.io/portfolio" target="_blank" class="cc"><div class="cc-i">&#127760;</div><div><div class="cc-l">Portfolio</div><div class="cc-v">kuldeepgupta-qa.github.io</div></div></a>
+    </div>
+    <div class="dl-row">
+      <a href="Kuldeep_Gupta_TC.pdf" download class="dl-btn">
+        <div class="dl-icon">&#8595;</div>
+        <div><div class="dl-label">Download Resume</div><div class="dl-name">Kuldeep_Gupta_TC.pdf</div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="flogo">K<em>G</em> — Kuldeep Gupta</div>
+  <div>Lead QA Engineer · Noida, India</div>
+  <div>2025 · Crafted with precision</div>
+</footer>
+
+<script>
+/* GOLD PARTICLES */
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let W,H;
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+resize();window.addEventListener('resize',resize);
+const pts=Array.from({length:50},()=>({
+  x:Math.random()*innerWidth,
+  y:Math.random()*innerHeight,
+  vx:(Math.random()-.5)*.18,
+  vy:(Math.random()-.5)*.18,
+  r:Math.random()*.7+.2,
+  a:Math.random()*.18+.04
+}));
+(function anim(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>W)p.vx*=-1;
+    if(p.y<0||p.y>H)p.vy*=-1;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle='rgba(201,168,76,'+p.a+')';
+    ctx.fill();
+  });
+  requestAnimationFrame(anim);
+})();
+
+/* TYPEWRITER */
+const roles=['Lead QA Engineer','Mobile Test Specialist','VR / HMD Validator','API Test Engineer','Release Quality Owner'];
+let ri=0,ci=0,del=false;
+const tw=document.getElementById('tw');
+(function type(){
+  const w=roles[ri];
+  if(!del){
+    tw.textContent=w.slice(0,++ci);
+    if(ci===w.length){del=true;setTimeout(type,2000);return}
+  }else{
+    tw.textContent=w.slice(0,--ci);
+    if(ci===0){del=false;ri=(ri+1)%roles.length}
+  }
+  setTimeout(type,del?50:85);
+})();
+
+/* REVEAL */
+document.querySelectorAll('.reveal').forEach(r=>{
+  new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});
+  },{threshold:.08}).observe(r);
+});
+
+/* SKILL BARS */
+const fills=document.querySelectorAll('.bar-fill');
+const dots=document.querySelectorAll('.bar-dot');
+new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      fills.forEach(f=>f.style.width=f.dataset.w+'%');
+      dots.forEach(d=>d.style.left=d.dataset.w+'%');
+    }
+  });
+},{threshold:.2}).observe(document.getElementById('skills'));
+
+/* TABS */
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+    tab.classList.add('on');
+    document.getElementById(tab.dataset.tab).classList.add('on');
+  });
+});
+</script>
+</body>
+</html>
